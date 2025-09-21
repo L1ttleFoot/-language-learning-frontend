@@ -8,8 +8,12 @@ import styles from './Main.module.css';
 import {Word} from './Word/Word';
 
 export const Main = () => {
+	const BASE_URL = import.meta.env.DEV
+		? 'http://localhost:8080'
+		: 'https://language-learning-backend-omega.vercel.app';
+
 	const getWord = async (): Promise<WordPair> => {
-		const response = await axios.get('http://localhost:8080/api/word');
+		const response = await axios.get(`${BASE_URL}/api/word`);
 
 		return response.data;
 	};
